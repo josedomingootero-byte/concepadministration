@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Concepto de Administración - Panel Interactivo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @keyframes spin-slow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .animate-spin-slow {
+            animation: spin-slow 8s linear infinite;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #ccc;
+            border-radius: 10px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #1b5e20;
+        }
+        .fade-in {
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateX(10px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 h-screen overflow-hidden font-sans text-gray-800 p-4">
+
+    <div class="flex flex-col h-full max-w-6xl mx-auto">
+        
+        <!-- Encabezado -->
+        <header class="bg-emerald-800 text-white p-4 rounded-xl shadow-lg mb-4 flex justify-between items-center shrink-0">
+            <div>
+                <h1 class="text-xl md:text-2xl font-bold uppercase tracking-tight">1.1. El Concepto de Administración</h1>
+                <p class="text-emerald-100 text-sm italic">Definición y Características</p>
+            </div>
+            <div class="hidden md:block bg-emerald-700/50 p-2 rounded-lg border border-emerald-600">
+                <span class="text-xs font-semibold tracking-wider">MÓDULO 1</span>
+            </div>
+        </header>
+
+        <!-- Cuerpo Principal -->
+        <main class="flex flex-col md:flex-row gap-4 flex-1 min-h-0">
+            
+            <!-- Navegación Lateral -->
+            <nav id="nav-menu" class="flex flex-col gap-2 w-full md:w-1/3 overflow-y-auto pr-1 custom-scrollbar">
+                <!-- Los botones se generarán por JS -->
+            </nav>
+
+            <!-- Visualizador de Contenido -->
+            <section class="flex-1 flex flex-col gap-4 min-h-0">
+                
+                <!-- Tarjeta Dinámica -->
+                <div id="content-card" class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 flex flex-col flex-1 fade-in">
+                    <!-- El contenido se inyectará aquí -->
+                </div>
+
+                <!-- Síntesis Visual Fija -->
+                <div class="bg-emerald-50 rounded-xl border-2 border-dashed border-emerald-200 p-4 shrink-0">
+                    <h4 class="text-emerald-800 font-bold text-xs uppercase tracking-widest text-center mb-3">Síntesis Visual: Ciclo PODC</h4>
+                    <div class="flex flex-wrap justify-center items-center gap-4 text-xs font-semibold">
+                        <span class="px-3 py-1 bg-white rounded-full shadow-sm border border-emerald-100">Planear</span>
+                        <i data-lucide="refresh-cw" class="w-4 h-4 text-emerald-500 animate-spin-slow"></i>
+                        <span class="px-3 py-1 bg-white rounded-full shadow-sm border border-emerald-100">Organizar</span>
+                        <i data-lucide="refresh-cw" class="w-4 h-4 text-emerald-500"></i>
+                        <span class="px-3 py-1 bg-white rounded-full shadow-sm border border-emerald-100">Dirigir</span>
+                        <i data-lucide="refresh-cw" class="w-4 h-4 text-emerald-500"></i>
+                        <span class="px-3 py-1 bg-white rounded-full shadow-sm border border-emerald-100">Controlar</span>
+                        
+                        <div class="w-full flex justify-center mt-2">
+                            <div class="bg-emerald-600 text-white px-6 py-1 rounded-full text-sm shadow-md">
+                                META FINAL: BIEN COMÚN
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        const contenido = [
+            {
+                titulo: "Etimología",
+                icono: "book-open",
+                resumen: "Origen de la palabra",
+                detalle: "Proviene del latín <strong>'ad'</strong> (hacia) y <strong>'minister'</strong> (subordinación o servicio). En su origen, significa 'aquel que realiza una función bajo el mando de otro'.",
+                color: "emerald"
+            },
+            {
+                titulo: "Proceso PODC",
+                icono: "target",
+                resumen: "Funciones básicas",
+                detalle: "Es el conjunto de funciones de <strong>Planear, Organizar, Dirigir y Controlar</strong> el uso de recursos para alcanzar objetivos institucionales específicos.",
+                color: "blue"
+            },
+            {
+                titulo: "Definiciones Clave",
+                icono: "users",
+                resumen: "Chiavenato y Robbins",
+                detalle: "Chiavenato (2019) la define como el proceso de estructurar y utilizar recursos para lograr metas, mientras que Robbins se enfoca en la coordinación eficaz de actividades.",
+                color: "purple"
+            },
+            {
+                titulo: "Elementos Comunes",
+                icono: "check-circle-2",
+                resumen: "Requisitos básicos",
+                detalle: "Toda administración requiere esencialmente: un objetivo común, un grupo social coordinado, optimización de recursos (eficiencia) y logro de resultados (eficacia).",
+                color: "amber"
+            },
+            {
+                titulo: "Lo Público",
+                icono: "building-2",
+                resumen: "Diferencia sustancial",
+                detalle: "A diferencia de la privada, la administración pública tiene como fin último el <strong>Bien Común</strong> y está estrictamente regulada por el marco legal vigente.",
+                color: "rose"
+            }
+        ];
+
+        let activeIndex = 0;
+
+        function renderNav() {
+            const nav = document.getElementById('nav-menu');
+            nav.innerHTML = contenido.map((item, index) => `
+                <button onclick="setActive(${index})" class="flex items-center p-3 rounded-lg border-2 transition-all duration-200 text-left group ${
+                    activeIndex === index 
+                    ? `bg-${item.color}-50 text-${item.color}-700 border-${item.color}-200 shadow-sm` 
+                    : "bg-white border-transparent hover:bg-gray-100"
+                }">
+                    <div class="p-2 rounded-md mr-3 ${activeIndex === index ? 'bg-white/50' : 'bg-gray-100'}">
+                        <i data-lucide="${item.icono}" class="w-6 h-6"></i>
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="font-bold text-sm leading-tight">${item.titulo}</h3>
+                        <p class="text-xs opacity-70 truncate">${item.resumen}</p>
+                    </div>
+                    <i data-lucide="chevron-right" class="w-4 h-4 transition-transform ${activeIndex === index ? 'rotate-90' : 'group-hover:translate-x-1'}"></i>
+                </button>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        function renderContent() {
+            const card = document.getElementById('content-card');
+            const item = contenido[activeIndex];
+            
+            card.innerHTML = `
+                <div class="flex items-start gap-4 mb-6">
+                    <div class="p-4 rounded-xl bg-${item.color}-50 text-${item.color}-600">
+                        <i data-lucide="${item.icono}" class="w-10 h-10"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-3xl font-bold text-gray-800">${item.titulo}</h2>
+                        <div class="h-1.5 w-20 bg-emerald-600 rounded-full mt-2"></div>
+                    </div>
+                </div>
+                <div class="flex-1 flex items-center">
+                    <div class="text-xl leading-relaxed text-gray-700 border-l-8 border-emerald-500 pl-6 py-4 bg-gray-50 rounded-r-2xl w-full">
+                        <p>${item.detalle}</p>
+                    </div>
+                </div>
+                <div class="mt-6 pt-4 border-t flex items-center text-xs text-gray-400 gap-2">
+                    <i data-lucide="info" class="w-4 h-4"></i>
+                    Información sintetizada para fines académicos. Haz clic en el menú para explorar.
+                </div>
+            `;
+            
+            // Reiniciar animación
+            card.classList.remove('fade-in');
+            void card.offsetWidth; // Trigger reflow
+            card.classList.add('fade-in');
+            
+            lucide.createIcons();
+        }
+
+        function setActive(index) {
+            activeIndex = index;
+            renderNav();
+            renderContent();
+        }
+
+        // Inicialización
+        window.onload = () => {
+            renderNav();
+            renderContent();
+        };
+    </script>
+</body>
+</html>
